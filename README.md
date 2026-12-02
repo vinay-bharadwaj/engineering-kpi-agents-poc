@@ -107,7 +107,7 @@ Every speed KPI is paired with a quality one, so improving one at the expense of
 - The sandbox cycle times are bunched together (about 25 and 44 hours) because I moved stories in batches. A real team would show more spread.
 - The "large PR" cut-off for the rubber-stamp rate is 50 lines because the sandbox PRs are small. Around 200 lines would suit a real team.
 
-## What I'd do next
+## Next steps(Optional)
 
 - Add the BA KPIs (acceptance criteria coverage and first-time UAT pass rate).
 - Add an "AI-assisted" checkbox to the PR template and compare these KPIs between AI-assisted PRs and the rest.
