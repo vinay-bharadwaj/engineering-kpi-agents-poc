@@ -2,8 +2,8 @@
 
 Vinay B V
 
-Live dashboard: https://YOUR-USERNAME.github.io/engineering-kpi-agents-poc/
-Code: https://github.com/YOUR-USERNAME/engineering-kpi-agents-poc
+Live dashboard: https://vinay-bharadwaj.github.io/engineering-kpi-agents-poc/
+Code: https://github.com/vinay-bharadwaj/engineering-kpi-agents-poc
 
 ## What this is
 
