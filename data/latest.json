@@ -1,0 +1,671 @@
+{
+  "pulled_at": "2026-12-02T10:28:22.085193+00:00",
+  "project": "POC",
+  "issues": [
+    {
+      "key": "POC-4",
+      "type": "Story",
+      "summary": "User login with email and password",
+      "status": "Done",
+      "labels": [],
+      "story_points": 3.0,
+      "created": "2026-11-30T19:41:59.162+0530",
+      "resolved": null,
+      "status_history": [
+        {
+          "at": "2026-11-30T19:42:30.515+0530",
+          "from": "To Do",
+          "to": "In Progress"
+        },
+        {
+          "at": "2026-12-01T20:43:24.433+0530",
+          "from": "In Progress",
+          "to": "In Review"
+        },
+        {
+          "at": "2026-12-01T20:43:40.787+0530",
+          "from": "In Review",
+          "to": "QA"
+        },
+        {
+          "at": "2026-12-01T20:43:42.363+0530",
+          "from": "QA",
+          "to": "Done"
+        }
+      ]
+    },
+    {
+      "key": "POC-5",
+      "type": "Story",
+      "summary": "Password reset via email link",
+      "status": "Done",
+      "labels": [],
+      "story_points": 5.0,
+      "created": "2026-11-30T19:42:01.486+0530",
+      "resolved": "2026-12-01T20:43:49.126+0530",
+      "status_history": [
+        {
+          "at": "2026-11-30T19:42:31.504+0530",
+          "from": "To Do",
+          "to": "In Progress"
+        },
+        {
+          "at": "2026-12-01T20:43:25.913+0530",
+          "from": "In Progress",
+          "to": "In Review"
+        },
+        {
+          "at": "2026-12-01T20:43:48.033+0530",
+          "from": "In Review",
+          "to": "QA"
+        },
+        {
+          "at": "2026-12-01T20:43:49.156+0530",
+          "from": "QA",
+          "to": "Done"
+        }
+      ]
+    },
+    {
+      "key": "POC-6",
+      "type": "Story",
+      "summary": "Product listing page with filters",
+      "status": "Done",
+      "labels": [],
+      "story_points": 8.0,
+      "created": "2026-11-30T19:42:03.111+0530",
+      "resolved": "2026-12-01T20:43:56.168+0530",
+      "status_history": [
+        {
+          "at": "2026-11-30T19:42:32.425+0530",
+          "from": "To Do",
+          "to": "In Progress"
+        },
+        {
+          "at": "2026-12-01T20:43:27.032+0530",
+          "from": "In Progress",
+          "to": "In Review"
+        },
+        {
+          "at": "2026-12-01T20:43:54.981+0530",
+          "from": "In Review",
+          "to": "QA"
+        },
+        {
+          "at": "2026-12-01T20:43:56.184+0530",
+          "from": "QA",
+          "to": "Done"
+        }
+      ]
+    },
+    {
+      "key": "POC-7",
+      "type": "Story",
+      "summary": "Add item to cart",
+      "status": "Done",
+      "labels": [],
+      "story_points": 3.0,
+      "created": "2026-11-30T19:42:04.955+0530",
+      "resolved": "2026-12-01T20:44:03.203+0530",
+      "status_history": [
+        {
+          "at": "2026-11-30T19:42:33.490+0530",
+          "from": "To Do",
+          "to": "In Progress"
+        },
+        {
+          "at": "2026-12-01T20:43:28.240+0530",
+          "from": "In Progress",
+          "to": "In Review"
+        },
+        {
+          "at": "2026-12-01T20:44:01.781+0530",
+          "from": "In Review",
+          "to": "QA"
+        },
+        {
+          "at": "2026-12-01T20:44:03.225+0530",
+          "from": "QA",
+          "to": "Done"
+        }
+      ]
+    },
+    {
+      "key": "POC-8",
+      "type": "Story",
+      "summary": "Checkout and payment integration",
+      "status": "Done",
+      "labels": [],
+      "story_points": 13.0,
+      "created": "2026-11-30T19:42:06.463+0530",
+      "resolved": "2026-12-01T20:44:09.743+0530",
+      "status_history": [
+        {
+          "at": "2026-11-30T19:42:34.485+0530",
+          "from": "To Do",
+          "to": "In Progress"
+        },
+        {
+          "at": "2026-12-01T20:43:29.390+0530",
+          "from": "In Progress",
+          "to": "In Review"
+        },
+        {
+          "at": "2026-12-01T20:44:08.708+0530",
+          "from": "In Review",
+          "to": "QA"
+        },
+        {
+          "at": "2026-12-01T20:44:09.758+0530",
+          "from": "QA",
+          "to": "Done"
+        }
+      ]
+    },
+    {
+      "key": "POC-9",
+      "type": "Story",
+      "summary": "Order history page",
+      "status": "Done",
+      "labels": [],
+      "story_points": 5.0,
+      "created": "2026-11-30T19:42:08.426+0530",
+      "resolved": "2026-12-01T20:44:17.228+0530",
+      "status_history": [
+        {
+          "at": "2026-11-30T19:42:35.479+0530",
+          "from": "To Do",
+          "to": "In Progress"
+        },
+        {
+          "at": "2026-12-01T20:43:30.710+0530",
+          "from": "In Progress",
+          "to": "In Review"
+        },
+        {
+          "at": "2026-12-01T20:44:16.279+0530",
+          "from": "In Review",
+          "to": "QA"
+        },
+        {
+          "at": "2026-12-01T20:44:17.247+0530",
+          "from": "QA",
+          "to": "Done"
+        }
+      ]
+    },
+    {
+      "key": "POC-10",
+      "type": "Story",
+      "summary": "Email notification on order shipped",
+      "status": "Done",
+      "labels": [],
+      "story_points": 3.0,
+      "created": "2026-11-30T19:42:10.084+0530",
+      "resolved": "2026-12-02T15:42:14.961+0530",
+      "status_history": [
+        {
+          "at": "2026-11-30T19:42:36.503+0530",
+          "from": "To Do",
+          "to": "In Progress"
+        },
+        {
+          "at": "2026-12-01T20:44:23.434+0530",
+          "from": "In Progress",
+          "to": "In Review"
+        },
+        {
+          "at": "2026-12-02T15:42:13.980+0530",
+          "from": "In Review",
+          "to": "QA"
+        },
+        {
+          "at": "2026-12-02T15:42:14.991+0530",
+          "from": "QA",
+          "to": "Done"
+        }
+      ]
+    },
+    {
+      "key": "POC-11",
+      "type": "Story",
+      "summary": "Admin dashboard - daily sales summary",
+      "status": "Done",
+      "labels": [],
+      "story_points": 8.0,
+      "created": "2026-11-30T19:42:11.652+0530",
+      "resolved": "2026-12-02T15:42:22.527+0530",
+      "status_history": [
+        {
+          "at": "2026-11-30T19:42:37.770+0530",
+          "from": "To Do",
+          "to": "In Progress"
+        },
+        {
+          "at": "2026-12-01T20:44:24.735+0530",
+          "from": "In Progress",
+          "to": "In Review"
+        },
+        {
+          "at": "2026-12-02T15:42:21.502+0530",
+          "from": "In Review",
+          "to": "QA"
+        },
+        {
+          "at": "2026-12-02T15:42:22.551+0530",
+          "from": "QA",
+          "to": "Done"
+        }
+      ]
+    },
+    {
+      "key": "POC-12",
+      "type": "Story",
+      "summary": "Search with auto-suggest",
+      "status": "Done",
+      "labels": [],
+      "story_points": 5.0,
+      "created": "2026-11-30T19:42:13.301+0530",
+      "resolved": "2026-12-02T15:42:29.982+0530",
+      "status_history": [
+        {
+          "at": "2026-11-30T19:42:38.752+0530",
+          "from": "To Do",
+          "to": "In Progress"
+        },
+        {
+          "at": "2026-12-01T20:44:26.454+0530",
+          "from": "In Progress",
+          "to": "In Review"
+        },
+        {
+          "at": "2026-12-02T15:42:28.858+0530",
+          "from": "In Review",
+          "to": "QA"
+        },
+        {
+          "at": "2026-12-02T15:42:30.002+0530",
+          "from": "QA",
+          "to": "Done"
+        }
+      ]
+    },
+    {
+      "key": "POC-13",
+      "type": "Story",
+      "summary": "Customer profile edit",
+      "status": "Done",
+      "labels": [
+        "kpi-churn-outlier",
+        "kpi-rubber-stamp"
+      ],
+      "story_points": 2.0,
+      "created": "2026-11-30T19:42:14.743+0530",
+      "resolved": "2026-12-02T15:42:36.703+0530",
+      "status_history": [
+        {
+          "at": "2026-11-30T19:42:39.881+0530",
+          "from": "To Do",
+          "to": "In Progress"
+        },
+        {
+          "at": "2026-12-02T15:42:12.653+0530",
+          "from": "In Progress",
+          "to": "In Review"
+        },
+        {
+          "at": "2026-12-02T15:42:35.653+0530",
+          "from": "In Review",
+          "to": "QA"
+        },
+        {
+          "at": "2026-12-02T15:42:36.723+0530",
+          "from": "QA",
+          "to": "Done"
+        }
+      ]
+    },
+    {
+      "key": "POC-14",
+      "type": "Story",
+      "summary": "Wishlist feature",
+      "status": "In Progress",
+      "labels": [],
+      "story_points": null,
+      "created": "2026-11-30T19:42:16.282+0530",
+      "resolved": null,
+      "status_history": [
+        {
+          "at": "2026-11-30T19:42:40.847+0530",
+          "from": "To Do",
+          "to": "In Progress"
+        }
+      ]
+    },
+    {
+      "key": "POC-15",
+      "type": "Story",
+      "summary": "Discount coupon support",
+      "status": "In Progress",
+      "labels": [],
+      "story_points": 5.0,
+      "created": "2026-11-30T19:42:17.274+0530",
+      "resolved": null,
+      "status_history": [
+        {
+          "at": "2026-11-30T19:42:41.803+0530",
+          "from": "To Do",
+          "to": "In Progress"
+        }
+      ]
+    },
+    {
+      "key": "POC-16",
+      "type": "Story",
+      "summary": "Product reviews and ratings",
+      "status": "To Do",
+      "labels": [],
+      "story_points": 8.0,
+      "created": "2026-11-30T19:42:18.867+0530",
+      "resolved": null,
+      "status_history": []
+    },
+    {
+      "key": "POC-17",
+      "type": "Story",
+      "summary": "Multi-language support (EN/HI)",
+      "status": "To Do",
+      "labels": [],
+      "story_points": 13.0,
+      "created": "2026-11-30T19:42:20.553+0530",
+      "resolved": null,
+      "status_history": []
+    },
+    {
+      "key": "POC-18",
+      "type": "Bug",
+      "summary": "Login button unresponsive on Safari",
+      "status": "To Do",
+      "labels": [
+        "found-dev"
+      ],
+      "story_points": null,
+      "created": "2026-11-30T19:42:22.194+0530",
+      "resolved": null,
+      "status_history": []
+    },
+    {
+      "key": "POC-19",
+      "type": "Bug",
+      "summary": "Cart total not updating after removing item",
+      "status": "To Do",
+      "labels": [
+        "found-dev"
+      ],
+      "story_points": null,
+      "created": "2026-11-30T19:42:23.108+0530",
+      "resolved": null,
+      "status_history": []
+    },
+    {
+      "key": "POC-20",
+      "type": "Bug",
+      "summary": "Filter resets when navigating back",
+      "status": "To Do",
+      "labels": [
+        "found-qa"
+      ],
+      "story_points": null,
+      "created": "2026-11-30T19:42:24.151+0530",
+      "resolved": null,
+      "status_history": []
+    },
+    {
+      "key": "POC-21",
+      "type": "Bug",
+      "summary": "Reset link expires too early",
+      "status": "To Do",
+      "labels": [
+        "found-qa"
+      ],
+      "story_points": null,
+      "created": "2026-11-30T19:42:24.995+0530",
+      "resolved": null,
+      "status_history": []
+    },
+    {
+      "key": "POC-22",
+      "type": "Bug",
+      "summary": "Order history shows duplicate rows",
+      "status": "To Do",
+      "labels": [
+        "found-qa"
+      ],
+      "story_points": null,
+      "created": "2026-11-30T19:42:25.904+0530",
+      "resolved": null,
+      "status_history": []
+    },
+    {
+      "key": "POC-23",
+      "type": "Bug",
+      "summary": "Coupon applied twice at checkout",
+      "status": "To Do",
+      "labels": [
+        "found-uat"
+      ],
+      "story_points": null,
+      "created": "2026-11-30T19:42:26.736+0530",
+      "resolved": null,
+      "status_history": []
+    },
+    {
+      "key": "POC-24",
+      "type": "Bug",
+      "summary": "Shipping email has wrong order number",
+      "status": "To Do",
+      "labels": [
+        "found-uat"
+      ],
+      "story_points": null,
+      "created": "2026-11-30T19:42:27.584+0530",
+      "resolved": null,
+      "status_history": []
+    },
+    {
+      "key": "POC-25",
+      "type": "Bug",
+      "summary": "Payment fails for amounts above 50,000",
+      "status": "To Do",
+      "labels": [
+        "found-prod"
+      ],
+      "story_points": null,
+      "created": "2026-11-30T19:42:28.509+0530",
+      "resolved": null,
+      "status_history": []
+    },
+    {
+      "key": "POC-26",
+      "type": "Bug",
+      "summary": "Typo on admin dashboard header",
+      "status": "To Do",
+      "labels": [
+        "kpi-needs-found-in"
+      ],
+      "story_points": null,
+      "created": "2026-11-30T19:42:29.370+0530",
+      "resolved": null,
+      "status_history": []
+    },
+    {
+      "key": "POC-29",
+      "type": "Bug",
+      "summary": "Order page crashed in production",
+      "status": "To Do",
+      "labels": [
+        "found-prod"
+      ],
+      "story_points": null,
+      "created": "2026-12-02T15:58:07.544+0530",
+      "resolved": null,
+      "status_history": []
+    }
+  ],
+  "pull_requests": [
+    {
+      "id": 1,
+      "title": "POC-4: User login with email and password",
+      "branch": "feature/POC-4-user-login-with-email-and-pass",
+      "state": "MERGED",
+      "created": "2026-11-30T14:12:49.366624+00:00",
+      "updated": "2026-12-01T15:13:46.348579+00:00",
+      "jira_key": "POC-4",
+      "lines_added": 40,
+      "lines_removed": 0,
+      "comments_total": 2,
+      "comments_inline": 2,
+      "commit_count": 1
+    },
+    {
+      "id": 2,
+      "title": "POC-5: Password reset via email link",
+      "branch": "feature/POC-5-password-reset-via-email-link",
+      "state": "MERGED",
+      "created": "2026-11-30T14:12:59.863429+00:00",
+      "updated": "2026-12-01T15:13:53.560273+00:00",
+      "jira_key": "POC-5",
+      "lines_added": 65,
+      "lines_removed": 0,
+      "comments_total": 6,
+      "comments_inline": 6,
+      "commit_count": 2
+    },
+    {
+      "id": 3,
+      "title": "POC-6: Product listing page with filters",
+      "branch": "feature/POC-6-product-listing-page-with-filt",
+      "state": "MERGED",
+      "created": "2026-11-30T14:13:13.474576+00:00",
+      "updated": "2026-12-01T15:14:00.482136+00:00",
+      "jira_key": "POC-6",
+      "lines_added": 120,
+      "lines_removed": 0,
+      "comments_total": 1,
+      "comments_inline": 1,
+      "commit_count": 1
+    },
+    {
+      "id": 4,
+      "title": "POC-7: Add item to cart",
+      "branch": "feature/POC-7-add-item-to-cart",
+      "state": "MERGED",
+      "created": "2026-11-30T14:13:22.754908+00:00",
+      "updated": "2026-12-01T15:14:07.454646+00:00",
+      "jira_key": "POC-7",
+      "lines_added": 25,
+      "lines_removed": 0,
+      "comments_total": 0,
+      "comments_inline": 0,
+      "commit_count": 1
+    },
+    {
+      "id": 5,
+      "title": "POC-8: Checkout and payment integration",
+      "branch": "feature/POC-8-checkout-and-payment-integrati",
+      "state": "MERGED",
+      "created": "2026-11-30T14:13:31.098477+00:00",
+      "updated": "2026-12-01T15:14:13.613828+00:00",
+      "jira_key": "POC-8",
+      "lines_added": 285,
+      "lines_removed": 0,
+      "comments_total": 4,
+      "comments_inline": 4,
+      "commit_count": 2
+    },
+    {
+      "id": 6,
+      "title": "POC-9: Order history page",
+      "branch": "feature/POC-9-order-history-page",
+      "state": "MERGED",
+      "created": "2026-11-30T14:13:41.905957+00:00",
+      "updated": "2026-12-01T15:14:21.207449+00:00",
+      "jira_key": "POC-9",
+      "lines_added": 60,
+      "lines_removed": 0,
+      "comments_total": 4,
+      "comments_inline": 4,
+      "commit_count": 1
+    },
+    {
+      "id": 7,
+      "title": "POC-10: Email notification on order shipped",
+      "branch": "feature/POC-10-email-notification-on-order-sh",
+      "state": "MERGED",
+      "created": "2026-11-30T14:13:53.514352+00:00",
+      "updated": "2026-12-02T10:12:19.833199+00:00",
+      "jira_key": "POC-10",
+      "lines_added": 90,
+      "lines_removed": 0,
+      "comments_total": 6,
+      "comments_inline": 6,
+      "commit_count": 1
+    },
+    {
+      "id": 8,
+      "title": "POC-11: Admin dashboard - daily sales summary",
+      "branch": "feature/POC-11-admin-dashboard-daily-sales-su",
+      "state": "MERGED",
+      "created": "2026-11-30T14:14:07.821738+00:00",
+      "updated": "2026-12-02T10:12:27.002187+00:00",
+      "jira_key": "POC-11",
+      "lines_added": 35,
+      "lines_removed": 0,
+      "comments_total": 1,
+      "comments_inline": 1,
+      "commit_count": 1
+    },
+    {
+      "id": 9,
+      "title": "POC-12: Search with auto-suggest",
+      "branch": "feature/POC-12-search-with-auto-suggest",
+      "state": "MERGED",
+      "created": "2026-11-30T14:14:17.147593+00:00",
+      "updated": "2026-12-02T10:12:34.042395+00:00",
+      "jira_key": "POC-12",
+      "lines_added": 150,
+      "lines_removed": 0,
+      "comments_total": 2,
+      "comments_inline": 2,
+      "commit_count": 1
+    },
+    {
+      "id": 10,
+      "title": "POC-13: Customer profile edit",
+      "branch": "feature/POC-13-customer-profile-edit",
+      "state": "MERGED",
+      "created": "2026-11-30T14:14:27.069170+00:00",
+      "updated": "2026-12-02T10:12:40.871215+00:00",
+      "jira_key": "POC-13",
+      "lines_added": 70,
+      "lines_removed": 0,
+      "comments_total": 0,
+      "comments_inline": 0,
+      "commit_count": 1
+    },
+    {
+      "id": 11,
+      "title": "Update README badges",
+      "branch": "hotfix/update-readme-badges",
+      "state": "OPEN",
+      "created": "2026-11-30T14:14:35.564229+00:00",
+      "updated": "2026-11-30T14:14:36.100090+00:00",
+      "jira_key": null,
+      "lines_added": 10,
+      "lines_removed": 0,
+      "comments_total": 0,
+      "comments_inline": 0,
+      "commit_count": 1
+    }
+  ]
+}

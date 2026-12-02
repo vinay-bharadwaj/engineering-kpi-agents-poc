@@ -1,0 +1,11 @@
+# Secrets - never commit
+.env
+
+# Local environment and build output
+.venv/
+__pycache__/
+*.zip
+
+# Seed bookkeeping and old snapshots (keep only the latest data for reviewers)
+seed_state.json
+data/snapshot_*.json

@@ -1,0 +1,549 @@
+{
+  "project": "POC",
+  "pulled_at": "2026-12-02T10:28:22.085193+00:00",
+  "thresholds": {
+    "leakage_green_max": 10,
+    "leakage_amber_max": 20,
+    "cycle_green_max_h": 72,
+    "cycle_amber_max_h": 120,
+    "density_green_min": 1,
+    "density_green_max": 5,
+    "density_amber_min": 0.5,
+    "density_amber_max": 10,
+    "large_pr_lines": 50,
+    "stamp_green_max": 0,
+    "stamp_amber_max": 20,
+    "churn_outlier_multiple": 2,
+    "churn_done_only": false,
+    "first_pass_green_min": 80,
+    "first_pass_amber_min": 60
+  },
+  "kpis": [
+    {
+      "id": "defect_leakage",
+      "name": "Defect leakage",
+      "category": "Quality",
+      "source": "Jira",
+      "unit": "%",
+      "formula": "bugs found in UAT or Production / all classified bugs x 100",
+      "calculation": "4 / 9 x 100 = 44.4%",
+      "value": 44.4,
+      "rag": "RED",
+      "target": "<= 10%",
+      "decision": "Red: strengthen QA regression before UAT; review why defects escaped.",
+      "breakdown": [
+        {
+          "item": "POC-18",
+          "summary": "Login button unresponsive on Safari",
+          "found_in": "found-dev",
+          "leaked": false
+        },
+        {
+          "item": "POC-19",
+          "summary": "Cart total not updating after removing item",
+          "found_in": "found-dev",
+          "leaked": false
+        },
+        {
+          "item": "POC-20",
+          "summary": "Filter resets when navigating back",
+          "found_in": "found-qa",
+          "leaked": false
+        },
+        {
+          "item": "POC-21",
+          "summary": "Reset link expires too early",
+          "found_in": "found-qa",
+          "leaked": false
+        },
+        {
+          "item": "POC-22",
+          "summary": "Order history shows duplicate rows",
+          "found_in": "found-qa",
+          "leaked": false
+        },
+        {
+          "item": "POC-23",
+          "summary": "Coupon applied twice at checkout",
+          "found_in": "found-uat",
+          "leaked": true
+        },
+        {
+          "item": "POC-24",
+          "summary": "Shipping email has wrong order number",
+          "found_in": "found-uat",
+          "leaked": true
+        },
+        {
+          "item": "POC-25",
+          "summary": "Payment fails for amounts above 50,000",
+          "found_in": "found-prod",
+          "leaked": true
+        },
+        {
+          "item": "POC-29",
+          "summary": "Order page crashed in production",
+          "found_in": "found-prod",
+          "leaked": true
+        }
+      ],
+      "excluded": [
+        {
+          "item": "POC-26",
+          "reason": "no found-* label"
+        }
+      ]
+    },
+    {
+      "id": "cycle_time",
+      "name": "Average cycle time",
+      "category": "Execution",
+      "source": "Jira (status history)",
+      "unit": "hours",
+      "formula": "average of (first move to Done - first move to In Progress), completed stories",
+      "calculation": "(25.0 + 25.0 + 25.0 + 25.0 + 25.0 + 25.0 + 44.0 + 44.0 + 44.0 + 44.0) / 10 = 32.6 h",
+      "value": 32.6,
+      "median": 25.0,
+      "rag": "GREEN",
+      "target": "<= 72 h",
+      "decision": "Red: find the slowest stage (review or QA wait) and fix that bottleneck.",
+      "breakdown": [
+        {
+          "item": "POC-4",
+          "summary": "User login with email and password",
+          "started": "2026-11-30T19:42:30.515+0530",
+          "done": "2026-12-01T20:43:42.363+0530",
+          "hours": 25.0
+        },
+        {
+          "item": "POC-5",
+          "summary": "Password reset via email link",
+          "started": "2026-11-30T19:42:31.504+0530",
+          "done": "2026-12-01T20:43:49.156+0530",
+          "hours": 25.0
+        },
+        {
+          "item": "POC-6",
+          "summary": "Product listing page with filters",
+          "started": "2026-11-30T19:42:32.425+0530",
+          "done": "2026-12-01T20:43:56.184+0530",
+          "hours": 25.0
+        },
+        {
+          "item": "POC-7",
+          "summary": "Add item to cart",
+          "started": "2026-11-30T19:42:33.490+0530",
+          "done": "2026-12-01T20:44:03.225+0530",
+          "hours": 25.0
+        },
+        {
+          "item": "POC-8",
+          "summary": "Checkout and payment integration",
+          "started": "2026-11-30T19:42:34.485+0530",
+          "done": "2026-12-01T20:44:09.758+0530",
+          "hours": 25.0
+        },
+        {
+          "item": "POC-9",
+          "summary": "Order history page",
+          "started": "2026-11-30T19:42:35.479+0530",
+          "done": "2026-12-01T20:44:17.247+0530",
+          "hours": 25.0
+        },
+        {
+          "item": "POC-10",
+          "summary": "Email notification on order shipped",
+          "started": "2026-11-30T19:42:36.503+0530",
+          "done": "2026-12-02T15:42:14.991+0530",
+          "hours": 44.0
+        },
+        {
+          "item": "POC-11",
+          "summary": "Admin dashboard - daily sales summary",
+          "started": "2026-11-30T19:42:37.770+0530",
+          "done": "2026-12-02T15:42:22.551+0530",
+          "hours": 44.0
+        },
+        {
+          "item": "POC-12",
+          "summary": "Search with auto-suggest",
+          "started": "2026-11-30T19:42:38.752+0530",
+          "done": "2026-12-02T15:42:30.002+0530",
+          "hours": 44.0
+        },
+        {
+          "item": "POC-13",
+          "summary": "Customer profile edit",
+          "started": "2026-11-30T19:42:39.881+0530",
+          "done": "2026-12-02T15:42:36.723+0530",
+          "hours": 44.0
+        }
+      ],
+      "excluded": [
+        {
+          "item": "POC-14",
+          "reason": "not done yet (status: In Progress)"
+        },
+        {
+          "item": "POC-15",
+          "reason": "not done yet (status: In Progress)"
+        },
+        {
+          "item": "POC-16",
+          "reason": "not done yet (status: To Do)"
+        },
+        {
+          "item": "POC-17",
+          "reason": "not done yet (status: To Do)"
+        }
+      ]
+    },
+    {
+      "id": "review_density",
+      "name": "Review density",
+      "category": "Best Practices",
+      "source": "Bitbucket",
+      "unit": "comments per 100 lines",
+      "formula": "total inline review comments / total lines changed x 100 (all PRs)",
+      "calculation": "26 / 950 x 100 = 2.74",
+      "value": 2.74,
+      "rag": "GREEN",
+      "target": "1-5 per 100 lines",
+      "decision": "Too low: reviews are shallow. Too high: unclear requirements or poor code quality.",
+      "breakdown": [
+        {
+          "item": "PR #1",
+          "jira": "POC-4",
+          "comments": 2,
+          "lines_changed": 40,
+          "density": 5.0
+        },
+        {
+          "item": "PR #2",
+          "jira": "POC-5",
+          "comments": 6,
+          "lines_changed": 65,
+          "density": 9.23
+        },
+        {
+          "item": "PR #3",
+          "jira": "POC-6",
+          "comments": 1,
+          "lines_changed": 120,
+          "density": 0.83
+        },
+        {
+          "item": "PR #4",
+          "jira": "POC-7",
+          "comments": 0,
+          "lines_changed": 25,
+          "density": 0.0
+        },
+        {
+          "item": "PR #5",
+          "jira": "POC-8",
+          "comments": 4,
+          "lines_changed": 285,
+          "density": 1.4
+        },
+        {
+          "item": "PR #6",
+          "jira": "POC-9",
+          "comments": 4,
+          "lines_changed": 60,
+          "density": 6.67
+        },
+        {
+          "item": "PR #7",
+          "jira": "POC-10",
+          "comments": 6,
+          "lines_changed": 90,
+          "density": 6.67
+        },
+        {
+          "item": "PR #8",
+          "jira": "POC-11",
+          "comments": 1,
+          "lines_changed": 35,
+          "density": 2.86
+        },
+        {
+          "item": "PR #9",
+          "jira": "POC-12",
+          "comments": 2,
+          "lines_changed": 150,
+          "density": 1.33
+        },
+        {
+          "item": "PR #10",
+          "jira": "POC-13",
+          "comments": 0,
+          "lines_changed": 70,
+          "density": 0.0
+        },
+        {
+          "item": "PR #11",
+          "jira": null,
+          "comments": 0,
+          "lines_changed": 10,
+          "density": 0.0
+        }
+      ],
+      "excluded": []
+    },
+    {
+      "id": "churn_per_point",
+      "name": "LOC churn per story point",
+      "category": "Utilization",
+      "source": "Bitbucket + Jira",
+      "unit": "lines per point",
+      "formula": "(lines added + lines removed across linked PRs) / story points",
+      "calculation": "940 / 55 = 17.1",
+      "value": 17.1,
+      "rag": "INFO",
+      "target": "trend only; flag stories > 2x team average",
+      "decision": "Outliers: story was under-estimated or the PR should have been split.",
+      "breakdown": [
+        {
+          "item": "POC-4",
+          "churn": 40,
+          "points": 3,
+          "churn_per_point": 13.3,
+          "outlier": false
+        },
+        {
+          "item": "POC-5",
+          "churn": 65,
+          "points": 5,
+          "churn_per_point": 13.0,
+          "outlier": false
+        },
+        {
+          "item": "POC-6",
+          "churn": 120,
+          "points": 8,
+          "churn_per_point": 15.0,
+          "outlier": false
+        },
+        {
+          "item": "POC-7",
+          "churn": 25,
+          "points": 3,
+          "churn_per_point": 8.3,
+          "outlier": false
+        },
+        {
+          "item": "POC-8",
+          "churn": 285,
+          "points": 13,
+          "churn_per_point": 21.9,
+          "outlier": false
+        },
+        {
+          "item": "POC-9",
+          "churn": 60,
+          "points": 5,
+          "churn_per_point": 12.0,
+          "outlier": false
+        },
+        {
+          "item": "POC-10",
+          "churn": 90,
+          "points": 3,
+          "churn_per_point": 30.0,
+          "outlier": false
+        },
+        {
+          "item": "POC-11",
+          "churn": 35,
+          "points": 8,
+          "churn_per_point": 4.4,
+          "outlier": false
+        },
+        {
+          "item": "POC-12",
+          "churn": 150,
+          "points": 5,
+          "churn_per_point": 30.0,
+          "outlier": false
+        },
+        {
+          "item": "POC-13",
+          "churn": 70,
+          "points": 2,
+          "churn_per_point": 35.0,
+          "outlier": true
+        }
+      ],
+      "excluded": [
+        {
+          "item": "PR #11",
+          "reason": "no Jira key in branch/title"
+        }
+      ]
+    },
+    {
+      "id": "rubber_stamp",
+      "name": "Rubber-stamp rate (AI-era add-on)",
+      "category": "Best Practices",
+      "source": "Bitbucket",
+      "unit": "%",
+      "formula": "merged PRs >= 50 lines with zero review comments / all merged PRs >= 50 lines x 100",
+      "calculation": "1 / 7 x 100 = 14.3%",
+      "value": 14.3,
+      "rag": "AMBER",
+      "target": "0%",
+      "decision": "Rising: large (often AI-generated) PRs are merged unreviewed. Cap PR size or require a second reviewer.",
+      "breakdown": [
+        {
+          "item": "PR #2",
+          "jira": "POC-5",
+          "lines_changed": 65,
+          "comments": 6,
+          "rubber_stamped": false
+        },
+        {
+          "item": "PR #3",
+          "jira": "POC-6",
+          "lines_changed": 120,
+          "comments": 1,
+          "rubber_stamped": false
+        },
+        {
+          "item": "PR #5",
+          "jira": "POC-8",
+          "lines_changed": 285,
+          "comments": 4,
+          "rubber_stamped": false
+        },
+        {
+          "item": "PR #6",
+          "jira": "POC-9",
+          "lines_changed": 60,
+          "comments": 4,
+          "rubber_stamped": false
+        },
+        {
+          "item": "PR #7",
+          "jira": "POC-10",
+          "lines_changed": 90,
+          "comments": 6,
+          "rubber_stamped": false
+        },
+        {
+          "item": "PR #9",
+          "jira": "POC-12",
+          "lines_changed": 150,
+          "comments": 2,
+          "rubber_stamped": false
+        },
+        {
+          "item": "PR #10",
+          "jira": "POC-13",
+          "lines_changed": 70,
+          "comments": 0,
+          "rubber_stamped": true
+        }
+      ],
+      "excluded": [
+        {
+          "item": "PR #1",
+          "reason": "small PR (40 < 50 lines)"
+        },
+        {
+          "item": "PR #4",
+          "reason": "small PR (25 < 50 lines)"
+        },
+        {
+          "item": "PR #8",
+          "reason": "small PR (35 < 50 lines)"
+        },
+        {
+          "item": "PR #11",
+          "reason": "not merged (OPEN)"
+        }
+      ]
+    },
+    {
+      "id": "first_pass",
+      "name": "First-pass PR approval (AI-era add-on)",
+      "category": "Execution",
+      "source": "Bitbucket",
+      "unit": "%",
+      "formula": "merged PRs with no rework commit / all merged PRs x 100",
+      "calculation": "8 / 10 x 100 = 80.0%",
+      "value": 80.0,
+      "rag": "GREEN",
+      "target": ">= 80%",
+      "decision": "Falling: developers are sending AI output for review before checking it themselves. Add a self-review checklist.",
+      "breakdown": [
+        {
+          "item": "PR #1",
+          "jira": "POC-4",
+          "commits": 1,
+          "first_pass": true
+        },
+        {
+          "item": "PR #2",
+          "jira": "POC-5",
+          "commits": 2,
+          "first_pass": false
+        },
+        {
+          "item": "PR #3",
+          "jira": "POC-6",
+          "commits": 1,
+          "first_pass": true
+        },
+        {
+          "item": "PR #4",
+          "jira": "POC-7",
+          "commits": 1,
+          "first_pass": true
+        },
+        {
+          "item": "PR #5",
+          "jira": "POC-8",
+          "commits": 2,
+          "first_pass": false
+        },
+        {
+          "item": "PR #6",
+          "jira": "POC-9",
+          "commits": 1,
+          "first_pass": true
+        },
+        {
+          "item": "PR #7",
+          "jira": "POC-10",
+          "commits": 1,
+          "first_pass": true
+        },
+        {
+          "item": "PR #8",
+          "jira": "POC-11",
+          "commits": 1,
+          "first_pass": true
+        },
+        {
+          "item": "PR #9",
+          "jira": "POC-12",
+          "commits": 1,
+          "first_pass": true
+        },
+        {
+          "item": "PR #10",
+          "jira": "POC-13",
+          "commits": 1,
+          "first_pass": true
+        }
+      ],
+      "excluded": [
+        {
+          "item": "PR #11",
+          "reason": "not merged (OPEN)"
+        }
+      ]
+    }
+  ]
+}

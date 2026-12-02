@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>KPI dashboard - POC</title>
+<style>
+  body { font-family: Segoe UI, Arial, sans-serif; margin: 0; background: #f6f7f9; color: #202124; font-size: 17px; }
+  header { background: #1f2a44; color: #fff; padding: 22px 36px; }
+  header h1 { margin: 0; font-size: 28px; }
+  header .fresh { margin-top: 6px; font-size: 18px; color: #c8d1e6; }
+  main { padding: 24px 36px; max-width: 1200px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .tile { background: #fff; border-radius: 8px; border-top: 6px solid; padding: 16px;
+          text-decoration: none; color: inherit; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+  .tile .cat { font-size: 13px; text-transform: uppercase; color: #5f6368; letter-spacing: .5px; }
+  .tile .name { font-weight: 600; margin: 4px 0 10px; min-height: 44px; }
+  .tile .value { font-size: 30px; font-weight: 700; }
+  .tile .value small { font-size: 14px; font-weight: 400; color: #5f6368; }
+  .tile .rag { display: inline-block; color: #fff; padding: 2px 10px; border-radius: 10px;
+               font-size: 13px; margin-top: 8px; }
+  section { background: #fff; border-radius: 8px; padding: 20px 24px; margin-top: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+  h2 { margin-top: 0; font-size: 22px; }
+  .dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; margin-right: 10px; }
+  .muted { color: #5f6368; font-weight: 400; font-size: 15px; }
+  .math { background: #f1f3f4; border-radius: 6px; padding: 12px 16px; margin-bottom: 16px; line-height: 1.9; }
+  .label { display: inline-block; width: 110px; font-weight: 600; color: #5f6368; }
+  code { font-size: 18px; background: #fff; padding: 2px 8px; border-radius: 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid #e8eaed; }
+  th { background: #fafafa; }
+  .bar-cell { position: relative; min-width: 140px; }
+  .bar { position: absolute; left: 0; top: 0; bottom: 0; background: #d2e3fc; border-radius: 3px; }
+  .bar-cell span { position: relative; padding-left: 6px; }
+  .flag { color: #d93025; font-weight: 700; }
+  details { margin-top: 12px; }
+  summary { cursor: pointer; color: #1a73e8; }
+  footer { padding: 10px 36px 40px; color: #5f6368; font-size: 14px; }
+</style></head>
+<body>
+<header>
+  <h1>Engineering KPI dashboard - project POC</h1>
+  <div class="fresh">Live data from Jira + Bitbucket, pulled at <b>02 Dec 2026, 15:58:22</b></div>
+</header>
+<main>
+  <div class="tiles"><a class="tile" href="#defect_leakage" style="border-top-color:#d93025"><div class="cat">Quality</div><div class="name">Defect leakage</div><div class="value">44.4 <small>%</small></div><div class="rag" style="background:#d93025">RED</div></a><a class="tile" href="#cycle_time" style="border-top-color:#1e8e3e"><div class="cat">Execution</div><div class="name">Average cycle time</div><div class="value">32.6 <small>hours</small></div><div class="rag" style="background:#1e8e3e">GREEN</div></a><a class="tile" href="#review_density" style="border-top-color:#1e8e3e"><div class="cat">Best Practices</div><div class="name">Review density</div><div class="value">2.74 <small>comments per 100 lines</small></div><div class="rag" style="background:#1e8e3e">GREEN</div></a><a class="tile" href="#churn_per_point" style="border-top-color:#1a73e8"><div class="cat">Utilization</div><div class="name">LOC churn per story point</div><div class="value">17.1 <small>lines per point</small></div><div class="rag" style="background:#1a73e8">INFO</div></a><a class="tile" href="#rubber_stamp" style="border-top-color:#e37400"><div class="cat">Best Practices</div><div class="name">Rubber-stamp rate (AI-era add-on)</div><div class="value">14.3 <small>%</small></div><div class="rag" style="background:#e37400">AMBER</div></a><a class="tile" href="#first_pass" style="border-top-color:#1e8e3e"><div class="cat">Execution</div><div class="name">First-pass PR approval (AI-era add-on)</div><div class="value">80.0 <small>%</small></div><div class="rag" style="background:#1e8e3e">GREEN</div></a></div>
+  
+<section id="defect_leakage">
+  <h2><span class="dot" style="background:#d93025"></span>Defect leakage
+      <span class="muted">| Quality | source: Jira</span></h2>
+  <div class="math">
+    <div><span class="label">Formula</span>bugs found in UAT or Production / all classified bugs x 100</div>
+    <div><span class="label">Calculation</span><code>4 / 9 x 100 = 44.4%</code></div>
+    <div><span class="label">Result</span><b>44.4 %</b>
+         &nbsp;[RED] &nbsp; target &lt;= 10%</div>
+    <div><span class="label">Decision</span>Red: strengthen QA regression before UAT; review why defects escaped.</div>
+  </div>
+  <table><thead><tr><th>Item</th><th>Summary</th><th>Found in</th><th>Leaked?</th></tr></thead><tbody><tr><td>POC-18</td><td>Login button unresponsive on Safari</td><td>found-dev</td><td>No</td></tr><tr><td>POC-19</td><td>Cart total not updating after removing item</td><td>found-dev</td><td>No</td></tr><tr><td>POC-20</td><td>Filter resets when navigating back</td><td>found-qa</td><td>No</td></tr><tr><td>POC-21</td><td>Reset link expires too early</td><td>found-qa</td><td>No</td></tr><tr><td>POC-22</td><td>Order history shows duplicate rows</td><td>found-qa</td><td>No</td></tr><tr><td>POC-23</td><td>Coupon applied twice at checkout</td><td>found-uat</td><td><span class="flag">Yes</span></td></tr><tr><td>POC-24</td><td>Shipping email has wrong order number</td><td>found-uat</td><td><span class="flag">Yes</span></td></tr><tr><td>POC-25</td><td>Payment fails for amounts above 50,000</td><td>found-prod</td><td><span class="flag">Yes</span></td></tr><tr><td>POC-29</td><td>Order page crashed in production</td><td>found-prod</td><td><span class="flag">Yes</span></td></tr></tbody></table>
+  <details><summary>Excluded from this KPI (1) - and why</summary><ul><li><b>POC-26</b>: no found-* label</li></ul></details>
+</section>
+<section id="cycle_time">
+  <h2><span class="dot" style="background:#1e8e3e"></span>Average cycle time
+      <span class="muted">| Execution | source: Jira (status history)</span></h2>
+  <div class="math">
+    <div><span class="label">Formula</span>average of (first move to Done - first move to In Progress), completed stories</div>
+    <div><span class="label">Calculation</span><code>(25.0 + 25.0 + 25.0 + 25.0 + 25.0 + 25.0 + 44.0 + 44.0 + 44.0 + 44.0) / 10 = 32.6 h</code></div>
+    <div><span class="label">Result</span><b>32.6 hours</b>
+         &nbsp;[GREEN] &nbsp; target &lt;= 72 h</div>
+    <div><span class="label">Decision</span>Red: find the slowest stage (review or QA wait) and fix that bottleneck.</div>
+  </div>
+  <table><thead><tr><th>Item</th><th>Summary</th><th>Started (In Progress)</th><th>Done</th><th>Hours</th></tr></thead><tbody><tr><td>POC-4</td><td>User login with email and password</td><td>2026-11-30 19:42</td><td>2026-12-01 20:43</td><td><div class="bar-cell"><div class="bar" style="width:57%"></div><span>25.0</span></div></td></tr><tr><td>POC-5</td><td>Password reset via email link</td><td>2026-11-30 19:42</td><td>2026-12-01 20:43</td><td><div class="bar-cell"><div class="bar" style="width:57%"></div><span>25.0</span></div></td></tr><tr><td>POC-6</td><td>Product listing page with filters</td><td>2026-11-30 19:42</td><td>2026-12-01 20:43</td><td><div class="bar-cell"><div class="bar" style="width:57%"></div><span>25.0</span></div></td></tr><tr><td>POC-7</td><td>Add item to cart</td><td>2026-11-30 19:42</td><td>2026-12-01 20:44</td><td><div class="bar-cell"><div class="bar" style="width:57%"></div><span>25.0</span></div></td></tr><tr><td>POC-8</td><td>Checkout and payment integration</td><td>2026-11-30 19:42</td><td>2026-12-01 20:44</td><td><div class="bar-cell"><div class="bar" style="width:57%"></div><span>25.0</span></div></td></tr><tr><td>POC-9</td><td>Order history page</td><td>2026-11-30 19:42</td><td>2026-12-01 20:44</td><td><div class="bar-cell"><div class="bar" style="width:57%"></div><span>25.0</span></div></td></tr><tr><td>POC-10</td><td>Email notification on order shipped</td><td>2026-11-30 19:42</td><td>2026-12-02 15:42</td><td><div class="bar-cell"><div class="bar" style="width:100%"></div><span>44.0</span></div></td></tr><tr><td>POC-11</td><td>Admin dashboard - daily sales summary</td><td>2026-11-30 19:42</td><td>2026-12-02 15:42</td><td><div class="bar-cell"><div class="bar" style="width:100%"></div><span>44.0</span></div></td></tr><tr><td>POC-12</td><td>Search with auto-suggest</td><td>2026-11-30 19:42</td><td>2026-12-02 15:42</td><td><div class="bar-cell"><div class="bar" style="width:100%"></div><span>44.0</span></div></td></tr><tr><td>POC-13</td><td>Customer profile edit</td><td>2026-11-30 19:42</td><td>2026-12-02 15:42</td><td><div class="bar-cell"><div class="bar" style="width:100%"></div><span>44.0</span></div></td></tr></tbody></table>
+  <details><summary>Excluded from this KPI (4) - and why</summary><ul><li><b>POC-14</b>: not done yet (status: In Progress)</li><li><b>POC-15</b>: not done yet (status: In Progress)</li><li><b>POC-16</b>: not done yet (status: To Do)</li><li><b>POC-17</b>: not done yet (status: To Do)</li></ul></details>
+</section>
+<section id="review_density">
+  <h2><span class="dot" style="background:#1e8e3e"></span>Review density
+      <span class="muted">| Best Practices | source: Bitbucket</span></h2>
+  <div class="math">
+    <div><span class="label">Formula</span>total inline review comments / total lines changed x 100 (all PRs)</div>
+    <div><span class="label">Calculation</span><code>26 / 950 x 100 = 2.74</code></div>
+    <div><span class="label">Result</span><b>2.74 comments per 100 lines</b>
+         &nbsp;[GREEN] &nbsp; target 1-5 per 100 lines</div>
+    <div><span class="label">Decision</span>Too low: reviews are shallow. Too high: unclear requirements or poor code quality.</div>
+  </div>
+  <table><thead><tr><th>Item</th><th>Jira</th><th>Review comments</th><th>Lines changed</th><th>Comments / 100 lines</th></tr></thead><tbody><tr><td>PR #1</td><td>POC-4</td><td>2</td><td>40</td><td><div class="bar-cell"><div class="bar" style="width:54%"></div><span>5.0</span></div></td></tr><tr><td>PR #2</td><td>POC-5</td><td>6</td><td>65</td><td><div class="bar-cell"><div class="bar" style="width:100%"></div><span>9.23</span></div></td></tr><tr><td>PR #3</td><td>POC-6</td><td>1</td><td>120</td><td><div class="bar-cell"><div class="bar" style="width:9%"></div><span>0.83</span></div></td></tr><tr><td>PR #4</td><td>POC-7</td><td>0</td><td>25</td><td><div class="bar-cell"><div class="bar" style="width:0%"></div><span>0.0</span></div></td></tr><tr><td>PR #5</td><td>POC-8</td><td>4</td><td>285</td><td><div class="bar-cell"><div class="bar" style="width:15%"></div><span>1.4</span></div></td></tr><tr><td>PR #6</td><td>POC-9</td><td>4</td><td>60</td><td><div class="bar-cell"><div class="bar" style="width:72%"></div><span>6.67</span></div></td></tr><tr><td>PR #7</td><td>POC-10</td><td>6</td><td>90</td><td><div class="bar-cell"><div class="bar" style="width:72%"></div><span>6.67</span></div></td></tr><tr><td>PR #8</td><td>POC-11</td><td>1</td><td>35</td><td><div class="bar-cell"><div class="bar" style="width:31%"></div><span>2.86</span></div></td></tr><tr><td>PR #9</td><td>POC-12</td><td>2</td><td>150</td><td><div class="bar-cell"><div class="bar" style="width:14%"></div><span>1.33</span></div></td></tr><tr><td>PR #10</td><td>POC-13</td><td>0</td><td>70</td><td><div class="bar-cell"><div class="bar" style="width:0%"></div><span>0.0</span></div></td></tr><tr><td>PR #11</td><td>-</td><td>0</td><td>10</td><td><div class="bar-cell"><div class="bar" style="width:0%"></div><span>0.0</span></div></td></tr></tbody></table>
+  
+</section>
+<section id="churn_per_point">
+  <h2><span class="dot" style="background:#1a73e8"></span>LOC churn per story point
+      <span class="muted">| Utilization | source: Bitbucket + Jira</span></h2>
+  <div class="math">
+    <div><span class="label">Formula</span>(lines added + lines removed across linked PRs) / story points</div>
+    <div><span class="label">Calculation</span><code>940 / 55 = 17.1</code></div>
+    <div><span class="label">Result</span><b>17.1 lines per point</b>
+         &nbsp;[INFO] &nbsp; target trend only; flag stories &gt; 2x team average</div>
+    <div><span class="label">Decision</span>Outliers: story was under-estimated or the PR should have been split.</div>
+  </div>
+  <table><thead><tr><th>Item</th><th>Lines churned</th><th>Story points</th><th>Churn / point</th><th>Outlier?</th></tr></thead><tbody><tr><td>POC-4</td><td>40</td><td>3</td><td><div class="bar-cell"><div class="bar" style="width:38%"></div><span>13.3</span></div></td><td>No</td></tr><tr><td>POC-5</td><td>65</td><td>5</td><td><div class="bar-cell"><div class="bar" style="width:37%"></div><span>13.0</span></div></td><td>No</td></tr><tr><td>POC-6</td><td>120</td><td>8</td><td><div class="bar-cell"><div class="bar" style="width:43%"></div><span>15.0</span></div></td><td>No</td></tr><tr><td>POC-7</td><td>25</td><td>3</td><td><div class="bar-cell"><div class="bar" style="width:24%"></div><span>8.3</span></div></td><td>No</td></tr><tr><td>POC-8</td><td>285</td><td>13</td><td><div class="bar-cell"><div class="bar" style="width:63%"></div><span>21.9</span></div></td><td>No</td></tr><tr><td>POC-9</td><td>60</td><td>5</td><td><div class="bar-cell"><div class="bar" style="width:34%"></div><span>12.0</span></div></td><td>No</td></tr><tr><td>POC-10</td><td>90</td><td>3</td><td><div class="bar-cell"><div class="bar" style="width:86%"></div><span>30.0</span></div></td><td>No</td></tr><tr><td>POC-11</td><td>35</td><td>8</td><td><div class="bar-cell"><div class="bar" style="width:13%"></div><span>4.4</span></div></td><td>No</td></tr><tr><td>POC-12</td><td>150</td><td>5</td><td><div class="bar-cell"><div class="bar" style="width:86%"></div><span>30.0</span></div></td><td>No</td></tr><tr><td>POC-13</td><td>70</td><td>2</td><td><div class="bar-cell"><div class="bar" style="width:100%"></div><span>35.0</span></div></td><td><span class="flag">Yes</span></td></tr></tbody></table>
+  <details><summary>Excluded from this KPI (1) - and why</summary><ul><li><b>PR #11</b>: no Jira key in branch/title</li></ul></details>
+</section>
+<section id="rubber_stamp">
+  <h2><span class="dot" style="background:#e37400"></span>Rubber-stamp rate (AI-era add-on)
+      <span class="muted">| Best Practices | source: Bitbucket</span></h2>
+  <div class="math">
+    <div><span class="label">Formula</span>merged PRs &gt;= 50 lines with zero review comments / all merged PRs &gt;= 50 lines x 100</div>
+    <div><span class="label">Calculation</span><code>1 / 7 x 100 = 14.3%</code></div>
+    <div><span class="label">Result</span><b>14.3 %</b>
+         &nbsp;[AMBER] &nbsp; target 0%</div>
+    <div><span class="label">Decision</span>Rising: large (often AI-generated) PRs are merged unreviewed. Cap PR size or require a second reviewer.</div>
+  </div>
+  <table><thead><tr><th>Item</th><th>Jira</th><th>Lines changed</th><th>Review comments</th><th>Rubber-stamped?</th></tr></thead><tbody><tr><td>PR #2</td><td>POC-5</td><td><div class="bar-cell"><div class="bar" style="width:23%"></div><span>65</span></div></td><td>6</td><td>No</td></tr><tr><td>PR #3</td><td>POC-6</td><td><div class="bar-cell"><div class="bar" style="width:42%"></div><span>120</span></div></td><td>1</td><td>No</td></tr><tr><td>PR #5</td><td>POC-8</td><td><div class="bar-cell"><div class="bar" style="width:100%"></div><span>285</span></div></td><td>4</td><td>No</td></tr><tr><td>PR #6</td><td>POC-9</td><td><div class="bar-cell"><div class="bar" style="width:21%"></div><span>60</span></div></td><td>4</td><td>No</td></tr><tr><td>PR #7</td><td>POC-10</td><td><div class="bar-cell"><div class="bar" style="width:32%"></div><span>90</span></div></td><td>6</td><td>No</td></tr><tr><td>PR #9</td><td>POC-12</td><td><div class="bar-cell"><div class="bar" style="width:53%"></div><span>150</span></div></td><td>2</td><td>No</td></tr><tr><td>PR #10</td><td>POC-13</td><td><div class="bar-cell"><div class="bar" style="width:25%"></div><span>70</span></div></td><td>0</td><td><span class="flag">Yes</span></td></tr></tbody></table>
+  <details><summary>Excluded from this KPI (4) - and why</summary><ul><li><b>PR #1</b>: small PR (40 &lt; 50 lines)</li><li><b>PR #4</b>: small PR (25 &lt; 50 lines)</li><li><b>PR #8</b>: small PR (35 &lt; 50 lines)</li><li><b>PR #11</b>: not merged (OPEN)</li></ul></details>
+</section>
+<section id="first_pass">
+  <h2><span class="dot" style="background:#1e8e3e"></span>First-pass PR approval (AI-era add-on)
+      <span class="muted">| Execution | source: Bitbucket</span></h2>
+  <div class="math">
+    <div><span class="label">Formula</span>merged PRs with no rework commit / all merged PRs x 100</div>
+    <div><span class="label">Calculation</span><code>8 / 10 x 100 = 80.0%</code></div>
+    <div><span class="label">Result</span><b>80.0 %</b>
+         &nbsp;[GREEN] &nbsp; target &gt;= 80%</div>
+    <div><span class="label">Decision</span>Falling: developers are sending AI output for review before checking it themselves. Add a self-review checklist.</div>
+  </div>
+  <table><thead><tr><th>Item</th><th>Jira</th><th>Commits</th><th>Approved first pass?</th></tr></thead><tbody><tr><td>PR #1</td><td>POC-4</td><td>1</td><td>Yes</td></tr><tr><td>PR #2</td><td>POC-5</td><td>2</td><td>No</td></tr><tr><td>PR #3</td><td>POC-6</td><td>1</td><td>Yes</td></tr><tr><td>PR #4</td><td>POC-7</td><td>1</td><td>Yes</td></tr><tr><td>PR #5</td><td>POC-8</td><td>2</td><td>No</td></tr><tr><td>PR #6</td><td>POC-9</td><td>1</td><td>Yes</td></tr><tr><td>PR #7</td><td>POC-10</td><td>1</td><td>Yes</td></tr><tr><td>PR #8</td><td>POC-11</td><td>1</td><td>Yes</td></tr><tr><td>PR #9</td><td>POC-12</td><td>1</td><td>Yes</td></tr><tr><td>PR #10</td><td>POC-13</td><td>1</td><td>Yes</td></tr></tbody></table>
+  <details><summary>Excluded from this KPI (1) - and why</summary><ul><li><b>PR #11</b>: not merged (OPEN)</li></ul></details>
+</section>
+</main>
+<footer>
+  <details><summary>Thresholds used (configurable per project)</summary><ul><li>leakage_green_max: 10</li><li>leakage_amber_max: 20</li><li>cycle_green_max_h: 72</li><li>cycle_amber_max_h: 120</li><li>density_green_min: 1</li><li>density_green_max: 5</li><li>density_amber_min: 0.5</li><li>density_amber_max: 10</li><li>large_pr_lines: 50</li><li>stamp_green_max: 0</li><li>stamp_amber_max: 20</li><li>churn_outlier_multiple: 2</li><li>churn_done_only: False</li><li>first_pass_green_min: 80</li><li>first_pass_amber_min: 60</li></ul></details>
+  <p>Every value is calculated by deterministic, rule-based code from the raw snapshot in data/.
+     Re-run: collect.py -> kpi.py -> report.py.</p>
+</footer>
+</body></html>
