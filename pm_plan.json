@@ -1,0 +1,42 @@
+{
+  "project": "ShopEasy - e-commerce web store MVP",
+  "start_date": "2026-11-30",
+  "milestones": [
+    {
+      "id": "M1",
+      "name": "Core shopping",
+      "due": "2026-12-02",
+      "stories": [
+        "POC-4",
+        "POC-5",
+        "POC-6",
+        "POC-7",
+        "POC-12",
+        "POC-13"
+      ]
+    },
+    {
+      "id": "M2",
+      "name": "Checkout live",
+      "due": "2026-12-09",
+      "stories": [
+        "POC-8",
+        "POC-9",
+        "POC-10",
+        "POC-14",
+        "POC-15"
+      ]
+    },
+    {
+      "id": "M3",
+      "name": "Launch-ready",
+      "due": "2026-12-16",
+      "stories": [
+        "POC-11",
+        "POC-16",
+        "POC-17"
+      ]
+    }
+  ],
+  "wip_age_limit_days": 3
+}

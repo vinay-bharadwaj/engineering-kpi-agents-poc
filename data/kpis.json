@@ -1,6 +1,6 @@
 {
   "project": "POC",
-  "pulled_at": "2026-12-02T10:28:22.085193+00:00",
+  "pulled_at": "2026-12-08T14:12:08.836346+00:00",
   "thresholds": {
     "leakage_green_max": 10,
     "leakage_amber_max": 20,

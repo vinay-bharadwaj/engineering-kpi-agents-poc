@@ -13,6 +13,7 @@ import json
 from datetime import datetime
 
 KPIS = "data/kpis.json"
+PM_KPIS = "data/pm_kpis.json"
 OUTPUT = "report.html"
 
 RAG_COLOURS = {"GREEN": "#1e8e3e", "AMBER": "#e37400", "RED": "#d93025",
@@ -29,6 +30,10 @@ COLUMN_LABELS = {
     "density": "Comments / 100 lines", "churn": "Lines churned", "points": "Story points",
     "churn_per_point": "Churn / point", "outlier": "Outlier?", "rubber_stamped": "Rubber-stamped?",
     "commits": "Commits", "first_pass": "Approved first pass?",
+    "due": "Due", "planned_points": "Planned points", "done_points": "Done points", "percent_done": "% done",
+    "forecast": "Forecast finish", "status": "Status", "points_left": "Points left", "pace_per_day": "Pace (points/day)",
+    "forecast_finish": "Forecast finish", "cost_per_point": "Cost per point", "started_points": "Started points",
+    "budget": "Budget", "age_days": "Age (days)", "stuck": "Stuck?",
 }
 
 
@@ -38,7 +43,7 @@ def esc(value):
 
 def fmt(key, value):
     if isinstance(value, bool):
-        flagged = key in ("leaked", "outlier", "rubber_stamped")
+        flagged = key in ("leaked", "outlier", "rubber_stamped", "stuck")
         if value:
             return '<span class="flag">Yes</span>' if flagged else "Yes"
         return "No"
@@ -117,6 +122,18 @@ def main():
     pulled_text = pulled.strftime("%d %b %Y, %H:%M:%S")
     thresholds = "".join(f"<li>{esc(k)}: {esc(v)}</li>" for k, v in data["thresholds"].items())
 
+    # Project / PM KPIs (from pm_kpi.py). Optional: if the file is missing or broken, the page still builds.
+    pm_html = ""
+    try:
+        with open(PM_KPIS, encoding="utf-8") as f:
+            pm = json.load(f)
+        pm_html = (f'<h2 class="part">Project KPIs (PM) - {esc(pm["project"])}</h2>'
+                   f'<p class="muted">Plan baseline from pm_plan.json compared with live Jira progress.</p>'
+                   f'<div class="tiles">{"".join(tile(k) for k in pm["kpis"])}</div>'
+                   f'{"".join(section(k) for k in pm["kpis"])}')
+    except Exception as e:
+        print(f"Note: PM KPIs not shown ({e.__class__.__name__}). Run pm_kpi.py to add them.")
+
     page = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>KPI dashboard - {esc(data['project'])}</title>
@@ -153,6 +170,7 @@ def main():
   details {{ margin-top: 12px; }}
   summary {{ cursor: pointer; color: #1a73e8; }}
   footer {{ padding: 10px 36px 40px; color: #5f6368; font-size: 14px; }}
+  h2.part {{ font-size: 26px; margin: 48px 0 4px; padding-top: 24px; border-top: 2px solid #c9ced6; }}
 </style></head>
 <body>
 <header>
@@ -162,6 +180,7 @@ def main():
 <main>
   <div class="tiles">{''.join(tile(k) for k in data['kpis'])}</div>
   {''.join(section(k) for k in data['kpis'])}
+  {pm_html}
 </main>
 <footer>
   <details><summary>Thresholds used (configurable per project)</summary><ul>{thresholds}</ul></details>

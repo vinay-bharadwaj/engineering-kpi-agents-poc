@@ -34,11 +34,12 @@
   details { margin-top: 12px; }
   summary { cursor: pointer; color: #1a73e8; }
   footer { padding: 10px 36px 40px; color: #5f6368; font-size: 14px; }
+  h2.part { font-size: 26px; margin: 48px 0 4px; padding-top: 24px; border-top: 2px solid #c9ced6; }
 </style></head>
 <body>
 <header>
   <h1>Engineering KPI dashboard - project POC</h1>
-  <div class="fresh">Live data from Jira + Bitbucket, pulled at <b>02 Dec 2026, 15:58:22</b></div>
+  <div class="fresh">Live data from Jira + Bitbucket, pulled at <b>08 Dec 2026, 19:42:08</b></div>
 </header>
 <main>
   <div class="tiles"><a class="tile" href="#defect_leakage" style="border-top-color:#d93025"><div class="cat">Quality</div><div class="name">Defect leakage</div><div class="value">44.4 <small>%</small></div><div class="rag" style="background:#d93025">RED</div></a><a class="tile" href="#cycle_time" style="border-top-color:#1e8e3e"><div class="cat">Execution</div><div class="name">Average cycle time</div><div class="value">32.6 <small>hours</small></div><div class="rag" style="background:#1e8e3e">GREEN</div></a><a class="tile" href="#review_density" style="border-top-color:#1e8e3e"><div class="cat">Best Practices</div><div class="name">Review density</div><div class="value">2.74 <small>comments per 100 lines</small></div><div class="rag" style="background:#1e8e3e">GREEN</div></a><a class="tile" href="#churn_per_point" style="border-top-color:#1a73e8"><div class="cat">Utilization</div><div class="name">LOC churn per story point</div><div class="value">17.1 <small>lines per point</small></div><div class="rag" style="background:#1a73e8">INFO</div></a><a class="tile" href="#rubber_stamp" style="border-top-color:#e37400"><div class="cat">Best Practices</div><div class="name">Rubber-stamp rate (AI-era add-on)</div><div class="value">14.3 <small>%</small></div><div class="rag" style="background:#e37400">AMBER</div></a><a class="tile" href="#first_pass" style="border-top-color:#1e8e3e"><div class="cat">Execution</div><div class="name">First-pass PR approval (AI-era add-on)</div><div class="value">80.0 <small>%</small></div><div class="rag" style="background:#1e8e3e">GREEN</div></a></div>
@@ -120,6 +121,59 @@
   </div>
   <table><thead><tr><th>Item</th><th>Jira</th><th>Commits</th><th>Approved first pass?</th></tr></thead><tbody><tr><td>PR #1</td><td>POC-4</td><td>1</td><td>Yes</td></tr><tr><td>PR #2</td><td>POC-5</td><td>2</td><td>No</td></tr><tr><td>PR #3</td><td>POC-6</td><td>1</td><td>Yes</td></tr><tr><td>PR #4</td><td>POC-7</td><td>1</td><td>Yes</td></tr><tr><td>PR #5</td><td>POC-8</td><td>2</td><td>No</td></tr><tr><td>PR #6</td><td>POC-9</td><td>1</td><td>Yes</td></tr><tr><td>PR #7</td><td>POC-10</td><td>1</td><td>Yes</td></tr><tr><td>PR #8</td><td>POC-11</td><td>1</td><td>Yes</td></tr><tr><td>PR #9</td><td>POC-12</td><td>1</td><td>Yes</td></tr><tr><td>PR #10</td><td>POC-13</td><td>1</td><td>Yes</td></tr></tbody></table>
   <details><summary>Excluded from this KPI (1) - and why</summary><ul><li><b>PR #11</b>: not merged (OPEN)</li></ul></details>
+</section>
+  <h2 class="part">Project KPIs (PM) - ShopEasy - e-commerce web store MVP</h2><p class="muted">Plan baseline from pm_plan.json compared with live Jira progress.</p><div class="tiles"><a class="tile" href="#pm_milestones" style="border-top-color:#1e8e3e"><div class="cat">Project (PM)</div><div class="name">Milestones on track</div><div class="value">100 <small>%</small></div><div class="rag" style="background:#1e8e3e">GREEN</div></a><a class="tile" href="#pm_forecast" style="border-top-color:#1e8e3e"><div class="cat">Project (PM)</div><div class="name">Forecast finish vs. plan</div><div class="value">4.0 <small>days of slack</small></div><div class="rag" style="background:#1e8e3e">GREEN</div></a><a class="tile" href="#pm_scope" style="border-top-color:#1e8e3e"><div class="cat">Project (PM)</div><div class="name">Scope change</div><div class="value">0.0 <small>%</small></div><div class="rag" style="background:#1e8e3e">GREEN</div></a><a class="tile" href="#pm_wip" style="border-top-color:#d93025"><div class="cat">Project (PM)</div><div class="name">Ageing work in progress</div><div class="value">2 <small>stories stuck</small></div><div class="rag" style="background:#d93025">RED</div></a></div>
+<section id="pm_milestones">
+  <h2><span class="dot" style="background:#1e8e3e"></span>Milestones on track
+      <span class="muted">| Project (PM) | source: Plan + Jira</span></h2>
+  <div class="math">
+    <div><span class="label">Formula</span>milestones done on time or forecast to finish by their due date / all milestones x 100 (forecast = work left up to and including that milestone / pace)</div>
+    <div><span class="label">Calculation</span><code>3 / 3 x 100 = 100%  (pace 6.2 points per day)</code></div>
+    <div><span class="label">Result</span><b>100 %</b>
+         &nbsp;[GREEN] &nbsp; target 100%</div>
+    <div><span class="label">Decision</span>At risk: re-plan with the team now (cut scope, add help or move the date), and tell the client before it&#x27;s late.</div>
+  </div>
+  <table><thead><tr><th>Item</th><th>Due</th><th>Planned points</th><th>Done points</th><th>% done</th><th>Forecast finish</th><th>Status</th></tr></thead><tbody><tr><td>M1 Core shopping</td><td>02 Dec</td><td>26</td><td>26</td><td>100</td><td>02 Dec</td><td>Done on time</td></tr><tr><td>M2 Checkout live</td><td>09 Dec</td><td>26</td><td>21</td><td>81</td><td>09 Dec</td><td>On track</td></tr><tr><td>M3 Launch-ready</td><td>16 Dec</td><td>29</td><td>8</td><td>28</td><td>12 Dec</td><td>On track</td></tr></tbody></table>
+  <details><summary>Excluded from this KPI (1) - and why</summary><ul><li><b>POC-14</b>: M2: no story points, not counted</li></ul></details>
+</section>
+<section id="pm_forecast">
+  <h2><span class="dot" style="background:#1e8e3e"></span>Forecast finish vs. plan
+      <span class="muted">| Project (PM) | source: Plan + Jira</span></h2>
+  <div class="math">
+    <div><span class="label">Formula</span>final due date - (today + remaining points / pace)</div>
+    <div><span class="label">Calculation</span><code>26 points left / 6.2 per day = 4.2 days -&gt; finish 12 Dec vs due 16 Dec</code></div>
+    <div><span class="label">Result</span><b>4.0 days of slack</b>
+         &nbsp;[GREEN] &nbsp; target 2 or more days of slack</div>
+    <div><span class="label">Decision</span>Negative: the launch date is at risk at the current pace. Agree scope or date changes early.</div>
+  </div>
+  <table><thead><tr><th>Item</th><th>Points left</th><th>Pace (points/day)</th><th>Forecast finish</th><th>Due</th></tr></thead><tbody><tr><td>Project (incl. unplanned work)</td><td>26</td><td>6.2</td><td>12 Dec</td><td>16 Dec</td></tr></tbody></table>
+  
+</section>
+<section id="pm_scope">
+  <h2><span class="dot" style="background:#1e8e3e"></span>Scope change
+      <span class="muted">| Project (PM) | source: Plan + Jira</span></h2>
+  <div class="math">
+    <div><span class="label">Formula</span>stories in Jira that are not in the plan / planned stories x 100</div>
+    <div><span class="label">Calculation</span><code>0 / 14 x 100 = 0.0%</code></div>
+    <div><span class="label">Result</span><b>0.0 %</b>
+         &nbsp;[GREEN] &nbsp; target 10% or less</div>
+    <div><span class="label">Decision</span>Rising: each new story needs a change request with its impact on dates and cost, agreed with the client.</div>
+  </div>
+  <p class="muted">No items yet.</p>
+  
+</section>
+<section id="pm_wip">
+  <h2><span class="dot" style="background:#d93025"></span>Ageing work in progress
+      <span class="muted">| Project (PM) | source: Jira</span></h2>
+  <div class="math">
+    <div><span class="label">Formula</span>stories started but not done for more than 3 days</div>
+    <div><span class="label">Calculation</span><code>2 of 2 stories in progress are older than 3 days</code></div>
+    <div><span class="label">Result</span><b>2 stories stuck</b>
+         &nbsp;[RED] &nbsp; target 0</div>
+    <div><span class="label">Decision</span>Any stuck story: find the blocker in stand-up today (dependency, unclear requirement, missing access) and clear it or re-plan.</div>
+  </div>
+  <table><thead><tr><th>Item</th><th>Summary</th><th>Status</th><th>Started (In Progress)</th><th>Age (days)</th><th>Stuck?</th></tr></thead><tbody><tr><td>POC-14</td><td>Wishlist feature</td><td>In Progress</td><td>30 Nov</td><td>8.0</td><td><span class="flag">Yes</span></td></tr><tr><td>POC-15</td><td>Discount coupon support</td><td>In Progress</td><td>30 Nov</td><td>8.0</td><td><span class="flag">Yes</span></td></tr></tbody></table>
+  
 </section>
 </main>
 <footer>

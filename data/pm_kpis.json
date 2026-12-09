@@ -1,0 +1,124 @@
+{
+  "project": "ShopEasy - e-commerce web store MVP",
+  "pulled_at": "2026-12-08T14:12:08.836346+00:00",
+  "kpis": [
+    {
+      "id": "pm_milestones",
+      "name": "Milestones on track",
+      "category": "Project (PM)",
+      "source": "Plan + Jira",
+      "unit": "%",
+      "formula": "milestones done on time or forecast to finish by their due date / all milestones x 100 (forecast = work left up to and including that milestone / pace)",
+      "calculation": "3 / 3 x 100 = 100%  (pace 6.2 points per day)",
+      "value": 100,
+      "rag": "GREEN",
+      "target": "100%",
+      "decision": "At risk: re-plan with the team now (cut scope, add help or move the date), and tell the client before it's late.",
+      "breakdown": [
+        {
+          "item": "M1 Core shopping",
+          "due": "02 Dec",
+          "planned_points": 26,
+          "done_points": 26,
+          "percent_done": 100,
+          "forecast": "02 Dec",
+          "status": "Done on time"
+        },
+        {
+          "item": "M2 Checkout live",
+          "due": "09 Dec",
+          "planned_points": 26,
+          "done_points": 21,
+          "percent_done": 81,
+          "forecast": "09 Dec",
+          "status": "On track"
+        },
+        {
+          "item": "M3 Launch-ready",
+          "due": "16 Dec",
+          "planned_points": 29,
+          "done_points": 8,
+          "percent_done": 28,
+          "forecast": "12 Dec",
+          "status": "On track"
+        }
+      ],
+      "excluded": [
+        {
+          "item": "POC-14",
+          "reason": "M2: no story points, not counted"
+        }
+      ]
+    },
+    {
+      "id": "pm_forecast",
+      "name": "Forecast finish vs. plan",
+      "category": "Project (PM)",
+      "source": "Plan + Jira",
+      "unit": "days of slack",
+      "formula": "final due date - (today + remaining points / pace)",
+      "calculation": "26 points left / 6.2 per day = 4.2 days -> finish 12 Dec vs due 16 Dec",
+      "value": 4.0,
+      "rag": "GREEN",
+      "target": "2 or more days of slack",
+      "decision": "Negative: the launch date is at risk at the current pace. Agree scope or date changes early.",
+      "breakdown": [
+        {
+          "item": "Project (incl. unplanned work)",
+          "points_left": 26,
+          "pace_per_day": 6.2,
+          "forecast_finish": "12 Dec",
+          "due": "16 Dec"
+        }
+      ],
+      "excluded": []
+    },
+    {
+      "id": "pm_scope",
+      "name": "Scope change",
+      "category": "Project (PM)",
+      "source": "Plan + Jira",
+      "unit": "%",
+      "formula": "stories in Jira that are not in the plan / planned stories x 100",
+      "calculation": "0 / 14 x 100 = 0.0%",
+      "value": 0.0,
+      "rag": "GREEN",
+      "target": "10% or less",
+      "decision": "Rising: each new story needs a change request with its impact on dates and cost, agreed with the client.",
+      "breakdown": [],
+      "excluded": []
+    },
+    {
+      "id": "pm_wip",
+      "name": "Ageing work in progress",
+      "category": "Project (PM)",
+      "source": "Jira",
+      "unit": "stories stuck",
+      "formula": "stories started but not done for more than 3 days",
+      "calculation": "2 of 2 stories in progress are older than 3 days",
+      "value": 2,
+      "rag": "RED",
+      "target": "0",
+      "decision": "Any stuck story: find the blocker in stand-up today (dependency, unclear requirement, missing access) and clear it or re-plan.",
+      "breakdown": [
+        {
+          "item": "POC-14",
+          "summary": "Wishlist feature",
+          "status": "In Progress",
+          "started": "30 Nov",
+          "age_days": 8.0,
+          "stuck": true
+        },
+        {
+          "item": "POC-15",
+          "summary": "Discount coupon support",
+          "status": "In Progress",
+          "started": "30 Nov",
+          "age_days": 8.0,
+          "stuck": true
+        }
+      ],
+      "excluded": []
+    }
+  ]
+}
